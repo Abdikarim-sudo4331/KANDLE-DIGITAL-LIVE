@@ -1,7 +1,7 @@
 # Kandle Digital website
 
-React + Vite + Tailwind + Framer Motion. Hosted on **Cloudflare Workers** (static assets +
-a small Worker for the contact form).
+React + Vite + Tailwind + Framer Motion. Hosted on **Cloudflare Workers** as a static site
+(no server code runs on Cloudflare).
 
 ## Cloudflare settings
 
@@ -13,23 +13,20 @@ Workers & Pages → **kandle-digital-live** → Settings → Build:
 | Deploy command | `npx wrangler deploy` |
 | Root directory | `/` (leave as default) |
 
-Everything else comes from `wrangler.jsonc`:
-- static site from `dist/public`, with single-page-app fallback so deep links work
-- `worker/index.ts` handles `/api/*` only
-
+Everything else comes from `wrangler.jsonc`: the site is served from `dist/public`, with
+single-page-app fallback so links like `/services` work when opened directly.
 Node version comes from `.nvmrc` (22).
 
-### Contact form
+## Contact form
 
-`worker/contact.ts` handles `POST /api/contact` and saves messages to the
-`contact_inquiries` table in Supabase. Add these under **Settings → Variables and Secrets**
-(type **Secret**), then redeploy:
+Messages are emailed to you by [Web3Forms](https://web3forms.com) (free, 250 messages/month).
+The form sends straight from the visitor's browser to Web3Forms.
 
-- `SUPABASE_URL`
-- `SUPABASE_SECRET_KEY`
+To set it up, get an Access Key at web3forms.com and paste it into
+`client/src/lib/contact-config.ts`, then push. The key is safe to keep in the code.
 
 ## Scripts
 
-- `npm run dev` – local dev server (Express + Vite) on port 5000
+- `npm run dev` – local dev server on port 5000
 - `npm run build` – static build → `dist/public`
 - `npm run build:server` – full Node build (client + Express server) for Node hosting
