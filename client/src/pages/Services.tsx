@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Lightbulb, Target, Share2, Camera, Mic, Box, Globe, BarChart, CheckCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Lightbulb, Target, Share2, Camera, Mic, Box, Globe, Smartphone, BarChart, CheckCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
@@ -66,6 +66,15 @@ const services = [
     gradient: "from-sky-500/10 to-cyan-500/10",
     iconBg: "bg-sky-500/10 text-sky-600",
     iconHover: "group-hover:bg-sky-500 group-hover:text-white",
+  },
+  {
+    icon: Smartphone,
+    title: "Software & App Development",
+    desc: "Mobile apps, custom software and business systems that make your operations run smoother.",
+    features: ["Mobile Apps (Android & iOS)", "Custom Business Software", "POS & Management Systems", "Web Apps & Dashboards"],
+    gradient: "from-blue-500/10 to-cyan-500/10",
+    iconBg: "bg-blue-500/10 text-blue-600",
+    iconHover: "group-hover:bg-blue-500 group-hover:text-white",
   },
   {
     icon: BarChart,

@@ -1,7 +1,10 @@
+import { useRef } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { ArrowRight, Lightbulb, Target, Share2, Camera, Mic, Box, Globe, BarChart, CheckCircle, Sparkles, TrendingUp, Users, Zap } from "lucide-react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { ArrowRight, Lightbulb, Target, Share2, Camera, Mic, Box, Globe, Smartphone, BarChart, CheckCircle, Sparkles, TrendingUp, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/Magnetic";
+import HeroObjects from "@/components/hero3d";
 import logoImage from "@assets/Kandle_digital_logo_1767365587879.png";
 
 const services = [
@@ -54,6 +57,13 @@ const services = [
     gradient: "from-sky-500/10 to-cyan-500/10",
     iconBg: "bg-sky-500/10 text-sky-600",
   },
+  {
+    icon: Smartphone,
+    title: "Software & App Development",
+    desc: "Mobile apps, custom software and business management systems built around how you work.",
+    gradient: "from-blue-500/10 to-cyan-500/10",
+    iconBg: "bg-blue-500/10 text-blue-600",
+  },
   { 
     icon: BarChart, 
     title: "Analytics & Reporting", 
@@ -77,11 +87,18 @@ const trustPoints = [
   "Dedicated support via WhatsApp",
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const logoY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 90]);
+
   return (
     <div className="bg-background text-foreground">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background effects */}
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-transparent to-transparent" />
@@ -90,7 +107,10 @@ export default function Home() {
           <div className="absolute inset-0 dot-pattern opacity-20" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6 md:px-8 py-32 md:py-40">
+        {/* Six floating 3D objects (sit behind the content, never over it) */}
+        <HeroObjects sectionRef={heroRef} />
+
+        <div className="relative max-w-7xl mx-auto px-6 md:px-8 pt-32 pb-56 md:pt-40 lg:pb-40">
           <div className="text-center max-w-5xl mx-auto">
             {/* Logo showcase */}
             <motion.div
@@ -99,9 +119,11 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="flex justify-center mb-14"
             >
-              <img 
+              <motion.img 
                 src={logoImage} 
                 alt="Kandle Digital" 
+                data-hero-logo
+                style={{ y: logoY }}
                 className="h-40 md:h-56 lg:h-64 w-auto object-contain"
               />
             </motion.div>
@@ -112,30 +134,42 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8"
+              data-hero-badge
             >
               <Sparkles className="h-4 w-4 text-cyan-600" />
               <span className="text-cyan-600 text-sm font-medium">Digital Marketing Agency</span>
             </motion.div>
             
             {/* Headline */}
-            <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
+            {/* Headline: each line rises out of its own mask */}
+            <h1 
               className="text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight mb-8"
               data-testid="text-hero-headline"
             >
-              <span className="text-foreground">Less Noise.</span>
-              <br />
-              <span className="gradient-text">More Results.</span>
-            </motion.h1>
+              {[
+                { text: "Less Noise.", className: "text-foreground" },
+                { text: "More Results.", className: "gradient-text" },
+              ].map((line, i) => (
+                <span key={line.text} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+                  <motion.span
+                    className={`inline-block ${line.className}`}
+                    initial={{ y: "105%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{ delay: 0.3 + i * 0.12, duration: 0.9, ease: EASE }}
+                  >
+                    {line.text}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
             {/* Subheadline */}
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
               className="text-xl md:text-2xl text-foreground/60 max-w-2xl mx-auto mb-12 leading-relaxed"
+              data-hero-text
             >
               We help businesses worldwide grow using data-driven marketing, 
               paid advertising, and smart digital strategy.
@@ -145,33 +179,37 @@ export default function Home() {
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.62, duration: 0.7, ease: EASE }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <Link href="/contact">
-                <Button 
-                  size="lg" 
-                  className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold px-8 py-6 text-lg rounded-md shadow-lg shadow-cyan-500/25" 
-                  data-testid="button-hero-cta"
+              <Magnetic>
+                <Link href="/contact">
+                  <Button 
+                    size="lg" 
+                    className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold px-8 py-6 text-lg rounded-md shadow-lg shadow-cyan-500/25" 
+                    data-testid="button-hero-cta"
+                  >
+                    Get a Free Growth Plan
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
+              </Magnetic>
+              <Magnetic strength={0.2} max={6}>
+                <Link 
+                  href="/services" 
+                  className="text-foreground/70 font-medium px-4 py-3 transition-colors flex items-center gap-2 group hover-underline"
+                  data-testid="link-hero-services"
                 >
-                  Get a Free Growth Plan
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-              <Link 
-                href="/services" 
-                className="text-foreground/70 font-medium px-4 py-3 transition-colors flex items-center gap-2 group hover-underline"
-                data-testid="link-hero-services"
-              >
-                Explore Our Services
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+                  Explore Our Services
+                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Magnetic>
             </motion.div>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 motion-safe:animate-bounce" data-hero-scroll>
           <div className="w-6 h-10 rounded-full border-2 border-foreground/20 flex items-start justify-center p-2">
             <div className="w-1 h-2 bg-cyan-500 rounded-full" />
           </div>
@@ -233,12 +271,14 @@ export default function Home() {
                 </p>
               </div>
               <div className="mt-8">
-                <Link href="/about">
-                  <Button variant="outline" className="border-cyan-500/30 text-cyan-600 rounded-md px-6" data-testid="button-learn-story">
-                    Learn Our Story
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
+                <Magnetic strength={0.2} max={6}>
+                  <Link href="/about">
+                    <Button variant="outline" className="border-cyan-500/30 text-cyan-600 rounded-md px-6" data-testid="button-learn-story">
+                      Learn Our Story
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
+                </Magnetic>
               </div>
             </motion.div>
 
@@ -305,15 +345,23 @@ export default function Home() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group relative rounded-2xl border border-border bg-white p-8 hover:border-cyan-500/30 transition-all duration-500 shadow-sm hover:shadow-md"
+                transition={{ delay: (i % 2) * 0.08 + Math.floor(i / 2) * 0.05, duration: 0.7, ease: EASE }}
+                className={`group relative rounded-2xl border border-border bg-white p-8 hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-500 shadow-sm hover:shadow-md ${
+                  services.length % 2 === 1 && i === services.length - 1 ? "md:col-span-2 md:w-[calc(50%-0.75rem)] md:mx-auto" : ""
+                }`}
                 data-testid={`card-service-${i}`}
               >
                 <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
                 <div className="relative">
-                  <div className={`${service.iconBg} w-14 h-14 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                    <service.icon className="h-7 w-7" />
-                  </div>
+                  <motion.div
+                    initial={{ scale: 0.6, rotate: -14, opacity: 0 }}
+                    whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.15 + (i % 2) * 0.08 }}
+                    className={`${service.iconBg} w-14 h-14 rounded-xl flex items-center justify-center mb-6`}
+                  >
+                    <service.icon className="h-7 w-7 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6" />
+                  </motion.div>
                   <h3 className="text-2xl font-bold text-foreground mb-3">{service.title}</h3>
                   <p className="text-foreground/60 leading-relaxed">{service.desc}</p>
                 </div>
@@ -327,12 +375,14 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mt-12"
           >
-            <Link href="/services">
-              <Button variant="outline" className="border-cyan-500/30 text-cyan-600 rounded-md px-8" data-testid="button-view-services">
-                View All Services
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
+            <Magnetic strength={0.2} max={6}>
+              <Link href="/services">
+                <Button variant="outline" className="border-cyan-500/30 text-cyan-600 rounded-md px-8" data-testid="button-view-services">
+                  View All Services
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </Magnetic>
           </motion.div>
         </div>
       </section>
@@ -358,16 +408,18 @@ export default function Home() {
             <p className="text-xl text-foreground/50 max-w-xl mx-auto mb-10">
               Get a free audit of your digital presence and a custom growth plan — no strings attached.
             </p>
-            <Link href="/contact">
-              <Button 
-                size="lg" 
-                className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold px-10 py-6 text-lg rounded-md shadow-lg shadow-cyan-500/25" 
-                data-testid="button-cta-contact"
-              >
-                Get Your Free Growth Plan
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+            <Magnetic>
+              <Link href="/contact">
+                <Button 
+                  size="lg" 
+                  className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold px-10 py-6 text-lg rounded-md shadow-lg shadow-cyan-500/25" 
+                  data-testid="button-cta-contact"
+                >
+                  Get Your Free Growth Plan
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            </Magnetic>
           </motion.div>
         </div>
       </section>

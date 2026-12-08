@@ -20,6 +20,7 @@ export function Footer() {
     "Podcasts",
     "3D Visualizations",
     "Websites",
+    "Software & Apps",
     "Analytics",
   ];
 
