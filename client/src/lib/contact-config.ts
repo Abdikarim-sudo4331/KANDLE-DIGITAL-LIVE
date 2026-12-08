@@ -7,7 +7,7 @@
 // should receive the messages, and paste the Access Key they email you below.
 // The key is safe to keep in this file: it only lets people send messages TO
 // you, nothing else.
-export const WEB3FORMS_ACCESS_KEY = "PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE";
+export const WEB3FORMS_ACCESS_KEY = "3bb7aafb-6ee6-41cc-a3db-51b6838ed87d";
 
 // Subject line of the emails you receive.
 export const CONTACT_EMAIL_SUBJECT = "New message from the Kandle Digital website";

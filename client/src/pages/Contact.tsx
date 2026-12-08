@@ -136,8 +136,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-foreground">Email</h4>
-                    <a href="mailto:info@kandaldigital.com" className="text-foreground/50 text-sm transition-colors" data-testid="link-contact-email">
-                      info@kandaldigital.com
+                    <a href="mailto:info@kandledigital.com" className="text-foreground/50 text-sm transition-colors" data-testid="link-contact-email">
+                      info@kandledigital.com
                     </a>
                   </div>
                 </div>

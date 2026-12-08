@@ -102,14 +102,14 @@ export function Footer() {
               </a>
               
               <a 
-                href="mailto:info@kandaldigital.com" 
+                href="mailto:info@kandledigital.com" 
                 className="flex items-center gap-3 text-foreground/60 transition-colors group"
                 data-testid="link-footer-email"
               >
                 <div className="p-2.5 rounded-lg bg-orange-500/10 text-orange-500 group-hover:bg-orange-500/20 transition-colors">
                   <Mail className="h-4 w-4" />
                 </div>
-                <span className="text-sm">info@kandaldigital.com</span>
+                <span className="text-sm">info@kandledigital.com</span>
               </a>
               
               <a 
