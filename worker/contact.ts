@@ -1,23 +1,21 @@
-// Cloudflare Pages Function: POST /api/contact
+// POST /api/contact, handled by the Cloudflare Worker (worker/index.ts).
 //
 // Replaces the Express route from server/routes.ts when the site runs on
-// Cloudflare Pages. The contact form (client/src/hooks/use-contact.ts) talks to
+// Cloudflare. The contact form (client/src/hooks/use-contact.ts) talks to
 // it exactly as before: same URL, same JSON body, same responses.
 //
 // Messages are saved to the `contact_inquiries` table in Supabase through its
-// REST API. Set these in Cloudflare → your Pages project → Settings →
+// REST API. Set these in Cloudflare → Workers & Pages → kandle-digital-live → Settings →
 // Variables and Secrets (type: Secret):
 //   SUPABASE_URL         e.g. https://xxxxxxxx.supabase.co
 //   SUPABASE_SECRET_KEY  the server-only "secret" / "service_role" key
 
 import { z } from "zod";
 
-interface Env {
+export interface ContactEnv {
   SUPABASE_URL?: string;
   SUPABASE_SECRET_KEY?: string;
 }
-
-type Ctx = { request: Request; env: Env };
 
 // Mirrors insertContactInquirySchema in shared/schema.ts
 const contactSchema = z.object({
@@ -26,13 +24,13 @@ const contactSchema = z.object({
   message: z.string({ required_error: "Message is required" }).trim().min(1, "Message is required").max(5000),
 });
 
-const json = (body: unknown, status = 200) =>
+export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
     headers: { "Content-Type": "application/json" },
   });
 
-export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
+export async function handleContact(request: Request, env: ContactEnv): Promise<Response> {
   let body: unknown;
   try {
     body = await request.json();
@@ -78,8 +76,4 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
     },
     201,
   );
-}
-
-export function onRequest(): Response {
-  return json({ message: "Method not allowed" }, 405);
 }
