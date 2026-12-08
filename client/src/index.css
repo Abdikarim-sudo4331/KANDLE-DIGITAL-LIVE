@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Kandle Digital Light Theme - White with Logo Colors */
+  --background: 0 0% 100%; /* Pure White */
+  --foreground: 220 20% 15%; /* Dark Blue-Gray text */
+
+  /* Primary - Blue from Logo */
+  --primary: 200 90% 45%; /* Cyan-Blue #0891B2 */
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary surfaces */
+  --secondary: 220 15% 96%;
+  --secondary-foreground: 220 20% 20%;
+
+  /* Muted elements */
+  --muted: 220 15% 94%;
+  --muted-foreground: 220 10% 45%;
+
+  /* Cards and elevated surfaces */
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 15%;
+
+  /* Accent - Orange/Amber from Logo */
+  --accent: 32 95% 55%; /* Orange #F59E0B */
+  --accent-foreground: 0 0% 100%;
+
+  /* Borders */
+  --border: 220 15% 90%;
+  --input: 220 15% 90%;
+  --ring: 200 90% 45%;
+
+  /* Popovers */
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 20% 15%;
+
+  /* Destructive */
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Charts - Logo colors */
+  --chart-1: 200 90% 45%; /* Blue */
+  --chart-2: 32 95% 55%; /* Orange */
+  --chart-3: 180 70% 45%; /* Cyan */
+  --chart-4: 220 80% 55%; /* Deep Blue */
+  --chart-5: 45 95% 55%; /* Amber */
+
+  /* Custom brand colors from logo */
+  --logo-blue: 200 90% 45%;
+  --logo-cyan: 180 80% 50%;
+  --logo-orange: 32 95% 55%;
+  --logo-amber: 40 95% 55%;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.dark {
+  --background: 220 20% 10%;
+  --foreground: 0 0% 95%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  
+  ::selection {
+    background: hsl(40 95% 55% / 0.3);
+    color: hsl(0 0% 100%);
+  }
+}
+
+/* Premium glass effects */
+.glass {
+  background: hsl(0 0% 100% / 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid hsl(220 15% 90%);
+}
+
+.glass-light {
+  background: hsl(0 0% 100% / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gradient text - Blue to Cyan from logo */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(200 90% 45%) 0%, hsl(180 80% 50%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Orange gradient text */
+.gradient-text-orange {
+  background: linear-gradient(135deg, hsl(32 95% 55%) 0%, hsl(40 95% 55%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, hsl(200 90% 45%), hsl(180 80% 50%));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glow effects */
+.glow {
+  box-shadow: 0 0 60px hsl(200 90% 45% / 0.15);
+}
+
+.glow-sm {
+  box-shadow: 0 0 30px hsl(40 95% 55% / 0.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(40 95% 55% / 0.2); }
+  50% { box-shadow: 0 0 40px hsl(40 95% 55% / 0.4); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-delay-1 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.animate-delay-2 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.animate-delay-3 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.animate-delay-4 {
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, hsl(40 95% 55% / 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Hover underline effect */
+.hover-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, hsl(40 95% 55%), hsl(40 95% 70%));
+  transition: width 0.3s ease;
+}
+
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px hsl(0 0% 0% / 0.3);
+}
+
+/* Section backgrounds */
+.section-dark {
+  background: hsl(0 0% 4%);
+}
+
+.section-darker {
+  background: hsl(0 0% 2%);
+}
+
+.section-elevated {
+  background: hsl(0 0% 8%);
+}
+
+/* Grid pattern background */
+.grid-pattern {
+  background-image: 
+    linear-gradient(hsl(0 0% 18% / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(0 0% 18% / 0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Dot pattern background */
+.dot-pattern {
+  background-image: radial-gradient(circle, hsl(0 0% 25%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Shadcn utilities */
+@layer utilities {
+  .hover-elevate {
+    @apply relative overflow-visible transition-all duration-150;
+  }
+  .hover-elevate::before {
+    content: '';
+    @apply absolute inset-0 rounded-[inherit] transition-all duration-150 pointer-events-none;
+    background: transparent;
+  }
+  .hover-elevate:hover::before {
+    background: hsl(var(--foreground) / 0.05);
+  }
+
+  .active-elevate-2:active::before {
+    background: hsl(var(--foreground) / 0.1);
+  }
+
+  .toggle-elevate {
+    @apply relative overflow-visible;
+  }
+  .toggle-elevated::before {
+    background: hsl(var(--foreground) / 0.08);
+  }
+
+  .no-default-hover-elevate:hover::before {
+    background: transparent !important;
+  }
+  .no-default-active-elevate:active::before {
+    background: transparent !important;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Sidebar styles */
+@layer components {
+  .sidebar {
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 40 95% 55%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 40 95% 55%;
+  }
+}
+
+/* Scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(0 0% 6%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(0 0% 25%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(0 0% 35%);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid hsl(40 95% 55%);
+  outline-offset: 2px;
+}
