@@ -5,6 +5,8 @@ import { ArrowRight, Lightbulb, Target, Share2, Camera, Mic, Box, Globe, Smartph
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/Magnetic";
 import HeroObjects from "@/components/hero3d";
+import { ProjectCard } from "@/components/ProjectCard";
+import { projects } from "@/lib/portfolio";
 import logoImage from "@assets/Kandle_digital_logo_1767365587879.png";
 
 const services = [
@@ -384,6 +386,40 @@ export default function Home() {
               </Link>
             </Magnetic>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Recent Work Section */}
+      <section className="py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+          >
+            <div>
+              <span className="text-cyan-600 font-medium text-sm uppercase tracking-widest mb-4 block">
+                Recent Work
+              </span>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+                Delivered. <span className="gradient-text">Live.</span>
+              </h2>
+            </div>
+            <Magnetic strength={0.2} max={6}>
+              <Link href="/portfolio">
+                <Button variant="outline" className="border-cyan-500/30 text-cyan-600 rounded-md px-6" data-testid="button-view-portfolio">
+                  View Full Portfolio
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </Magnetic>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} index={i} />
+            ))}
+          </div>
         </div>
       </section>
 
