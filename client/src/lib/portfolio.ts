@@ -1,7 +1,8 @@
 // Portfolio projects shown on /portfolio and in the "Recent Work" strip on Home.
-// Logos (and the Wellstone photo) load from each client's live site; other covers are local screenshots.
+// Logos load from each client's live site; covers are local screenshots in attached_assets.
 import iagCover from "@assets/portfolio_iag_cover.jpg";
 import viplusCover from "@assets/portfolio_viplus_cover.jpg";
+import wellstoneCover from "@assets/portfolio_wellstone_cover.jpg";
 
 export type Project = {
   slug: string;
@@ -33,9 +34,9 @@ export const projects: Project[] = [
     url: "https://wellstonedevelopers.com",
     domain: "wellstonedevelopers.com",
     logo: "https://wellstonedevelopers.com/wp-content/themes/wellstone/assets/img/logo.png",
-    cover: "https://wellstonedevelopers.com/wp-content/themes/wellstone/assets/img/hero-towers.jpg",
+    cover: wellstoneCover,
     visual: "photo",
-    accent: "from-amber-500 to-orange-600",
+    accent: "from-fuchsia-700 to-rose-800",
     summary:
       "Wellstone builds contemporary apartment towers in Nyali. We launched their website and brand awareness push for A.K Apartment: two 12+ floor towers with 2 and 3-bedroom homes, a pool, gym and rooftop terraces.",
     highlights: [
