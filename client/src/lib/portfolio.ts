@@ -1,5 +1,7 @@
 // Portfolio projects shown on /portfolio and in the "Recent Work" strip on Home.
-// Logos and photos are loaded straight from each client's live site.
+// Logos (and the Wellstone photo) load from each client's live site; other covers are local screenshots.
+import iagCover from "@assets/portfolio_iag_cover.jpg";
+import viplusCover from "@assets/portfolio_viplus_cover.jpg";
 
 export type Project = {
   slug: string;
@@ -53,7 +55,8 @@ export const projects: Project[] = [
     url: "https://ibrahimaddegroup.com",
     domain: "ibrahimaddegroup.com",
     logo: "https://ibrahimaddegroup.com/front-end/images/logo-top-01.png",
-    visual: "system",
+    cover: iagCover,
+    visual: "photo",
     accent: "from-cyan-500 to-blue-600",
     summary:
       "Ibrahim Adde Group develops apartments across Kilimani, Parklands, Eastleigh and South C. We built the real estate management system the team uses to run the whole company day to day.",
@@ -73,12 +76,11 @@ export const projects: Project[] = [
     location: "Nairobi, Kenya",
     url: "https://vipluseastafrica.co.ke",
     domain: "vipluseastafrica.co.ke",
-    cover:
-      "https://www.vipluseastafrica.co.ke/_next/image?url=%2Fassets%2Fhome-hero.jpg&w=1920&q=75",
+    cover: viplusCover,
     visual: "photo",
     accent: "from-sky-500 to-indigo-600",
     summary:
-      "ViPlus East Africa is the sole Kenyan agent for ViPlus Dairy, a premium baby formula made in Australia. We built the website that introduces the brand and its three formula stages to Kenyan parents.",
+      "ViPlus East Africa (Mideeye Enterprises) is the sole Kenyan agent for ViPlus Dairy, a premium baby formula made in Australia. We built the website that introduces the brand and its three formula stages to Kenyan parents.",
     highlights: [
       "Product pages for Stage 1 (0-6 months), Stage 2 (6-12 months) and Stage 3 (12+ months)",
       "Tells the Australian dairy story behind the formula to build parent trust",
