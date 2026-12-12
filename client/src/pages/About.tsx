@@ -55,7 +55,7 @@ export default function About() {
             className="max-w-4xl"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8">
-              <Sparkles className="h-4 w-4 text-cyan-600" />
+              <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse shrink-0" />
               <span className="text-cyan-600 text-sm font-medium">Our Story</span>
             </div>
 

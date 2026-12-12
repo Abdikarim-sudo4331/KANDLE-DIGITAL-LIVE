@@ -135,11 +135,26 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-8"
+              className="relative inline-flex items-stretch mb-8 bg-white/70 backdrop-blur-sm border border-cyan-500/20 shadow-sm shadow-cyan-500/10"
               data-hero-badge
             >
-              <Sparkles className="h-4 w-4 text-cyan-600" />
-              <span className="text-cyan-600 text-sm font-medium">Digital Marketing Agency</span>
+              {/* corner brackets */}
+              <span className="absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-cyan-500" />
+              <span className="absolute -top-px -right-px w-2.5 h-2.5 border-t-2 border-r-2 border-cyan-500" />
+              <span className="absolute -bottom-px -left-px w-2.5 h-2.5 border-b-2 border-l-2 border-cyan-500" />
+              <span className="absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-orange-500" />
+
+              <span className="flex items-center px-3 border-r border-cyan-500/20 bg-cyan-500/5">
+                <span className="w-1.5 h-1.5 bg-cyan-500 animate-pulse" />
+              </span>
+              <span className="px-4 py-2 text-cyan-700 text-sm font-semibold tracking-wide">
+                Marketing, Design &amp; Development
+              </span>
+              <span className="flex items-end gap-[3px] pr-3 pb-2.5" aria-hidden="true">
+                <span className="w-[3px] h-1.5 bg-cyan-500/50" />
+                <span className="w-[3px] h-2.5 bg-cyan-500/75" />
+                <span className="w-[3px] h-3.5 bg-orange-500" />
+              </span>
             </motion.div>
             
             {/* Headline */}
@@ -173,8 +188,8 @@ export default function Home() {
               className="text-xl md:text-2xl text-foreground/60 max-w-2xl mx-auto mb-12 leading-relaxed"
               data-hero-text
             >
-              We help businesses worldwide grow using data-driven marketing, 
-              paid advertising, and smart digital strategy.
+              We help businesses worldwide grow with data-driven marketing, 
+              standout design, and custom websites, software and apps.
             </motion.p>
 
             {/* CTAs */}
